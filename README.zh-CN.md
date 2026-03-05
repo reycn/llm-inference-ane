@@ -1,4 +1,4 @@
-# ane-llm
+# lm-inference-ane
 
 一个轻量级、高性能的 macOS 本地 LLM 推理服务器，充分利用 Apple Neural Engine (ANE) 运行 Gemma 等模型。提供与 OpenAI 兼容的 API，可无缝集成到现有工具和应用中。
 
@@ -143,6 +143,7 @@ curl http://localhost:8080/health
 ```
 
 响应：
+
 ```json
 {
   "status": "healthy",
@@ -185,16 +186,19 @@ curl http://localhost:8080/health
 ### 推理后端
 
 #### Mock 后端
+
 - 用于测试和开发
 - 返回预定义响应
 - 无需模型
 
 #### CoreMLGemmaEngine
+
 - 完整的文本输入 → 文本输出推理
 - 适合通用任务
 - 管道简单，易于集成
 
 #### CoreMLGemmaKVEngine
+
 - 支持 KV 缓存的 Token 级推理
 - 高效的流式输出支持
 - 实时聊天场景最佳性能
@@ -204,15 +208,18 @@ curl http://localhost:8080/health
 ### 模型来源
 
 #### 本地路径
+
 ```bash
 swift run ane-llm --backend coreml-gemma --model /path/to/model
 ```
 
 支持：
+
 - 包含 `.mlmodelc`/`.mlpackage`/`.mlmodel` 的目录
 - 直接的 `.mlmodel` 文件路径
 
 #### Hugging Face Hub
+
 ```bash
 swift run ane-llm --backend coreml-gemma --model hf://owner/repo@revision
 ```
@@ -220,7 +227,9 @@ swift run ane-llm --backend coreml-gemma --model hf://owner/repo@revision
 模型将缓存在本地 `~/.ane-llm/models/`。
 
 ### 默认模型位置
+
 使用 `coreml-gemma` 时，如果不指定 `--model`，服务器将尝试从以下位置加载：
+
 ```
 ~/MLXModels/mlx-community/gemma-3n-E4B-it-lm-4bit
 ```
@@ -232,6 +241,7 @@ swift run ane-llm --backend coreml-gemma --model hf://owner/repo@revision
 创建聊天完成，可以选择流式输出。
 
 **请求:**
+
 ```json
 {
   "model": "gemma-3n",
@@ -247,6 +257,7 @@ swift run ane-llm --backend coreml-gemma --model hf://owner/repo@revision
 ```
 
 **响应（非流式）:**
+
 ```json
 {
   "id": "chatcmpl-...",
@@ -279,6 +290,7 @@ Server-Sent Events 流，Content-Type 为 `text/event-stream`。
 健康检查端点。
 
 **响应:**
+
 ```json
 {
   "status": "healthy",
@@ -360,6 +372,7 @@ swift run ane-llm --port 8081
 ### 找不到模型
 
 使用 Core ML 后端而不指定 `--model` 时：
+
 1. 确保默认模型路径存在：`~/MLXModels/mlx-community/gemma-3n-E4B-it-lm-4bit`
 2. 或明确指定：`--model /path/to/your/model`
 
@@ -380,6 +393,7 @@ swift run ane-llm --backend coreml-gemma --conservative
 ## 贡献
 
 欢迎贡献！请：
+
 1. Fork 本仓库
 2. 创建功能分支
 3. 为新功能添加测试

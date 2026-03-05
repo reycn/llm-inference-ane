@@ -1,4 +1,4 @@
-# ane-llm
+# lm-inference-ane
 
 A lightweight, high-performance LLM inference server for macOS that leverages Apple Neural Engine (ANE) to run Gemma and other models locally. Provides an OpenAI-compatible API for seamless integration with existing tools and applications.
 
@@ -143,6 +143,7 @@ curl http://localhost:8080/health
 ```
 
 Response:
+
 ```json
 {
   "status": "healthy",
@@ -185,16 +186,19 @@ OPTIONS:
 ### Inference Backends
 
 #### Mock Backend
+
 - For testing and development
 - Returns pre-defined responses
 - No model required
 
 #### CoreMLGemmaEngine
+
 - Full text input → text output inference
 - Suitable for general-purpose tasks
 - Simpler pipeline, easier to integrate
 
 #### CoreMLGemmaKVEngine
+
 - Token-level inference with KV cache
 - Efficient streaming support
 - Best performance for real-time chat
@@ -204,15 +208,18 @@ OPTIONS:
 ### Model Sources
 
 #### Local Path
+
 ```bash
 swift run ane-llm --backend coreml-gemma --model /path/to/model
 ```
 
 Supports:
+
 - Directory containing `.mlmodelc`/`.mlpackage`/`.mlmodel`
 - Direct `.mlmodel` file path
 
 #### Hugging Face Hub
+
 ```bash
 swift run ane-llm --backend coreml-gemma --model hf://owner/repo@revision
 ```
@@ -220,7 +227,9 @@ swift run ane-llm --backend coreml-gemma --model hf://owner/repo@revision
 Models are cached locally in `~/.ane-llm/models/`.
 
 ### Default Model Location
+
 If no `--model` is specified with `coreml-gemma`, the server attempts to load from:
+
 ```
 ~/MLXModels/mlx-community/gemma-3n-E4B-it-lm-4bit
 ```
@@ -232,6 +241,7 @@ If no `--model` is specified with `coreml-gemma`, the server attempts to load fr
 Creates a chat completion, optionally streaming the response.
 
 **Request:**
+
 ```json
 {
   "model": "gemma-3n",
@@ -247,6 +257,7 @@ Creates a chat completion, optionally streaming the response.
 ```
 
 **Response (Non-streaming):**
+
 ```json
 {
   "id": "chatcmpl-...",
@@ -279,6 +290,7 @@ Server-Sent Events stream with `text/event-stream` content type.
 Health check endpoint.
 
 **Response:**
+
 ```json
 {
   "status": "healthy",
@@ -360,6 +372,7 @@ swift run ane-llm --port 8081
 ### Model Not Found
 
 If using Core ML backend without `--model`:
+
 1. Ensure the default model path exists: `~/MLXModels/mlx-community/gemma-3n-E4B-it-lm-4bit`
 2. Or explicitly specify: `--model /path/to/your/model`
 
@@ -380,6 +393,7 @@ swift run ane-llm --backend coreml-gemma --conservative
 ## Contributing
 
 Contributions are welcome! Please:
+
 1. Fork the repository
 2. Create a feature branch
 3. Add tests for new features
